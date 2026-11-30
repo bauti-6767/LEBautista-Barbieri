@@ -1,0 +1,53 @@
+
+#include <stdio.h>
+
+#define TOTAL 10
+
+void calcularResultados(int numeros[], int cantidad) {
+    int contador;
+    int resultado = 0;
+
+    for (contador = 0; contador < cantidad; contador++) {
+        resultado = resultado + numeros[contador];
+    }
+
+    printf("\nLa suma total es: %d\n", resultado);
+    printf("El promedio es: %.2f\n", (float)resultado / cantidad);
+}
+
+int main() {
+    int datos[TOTAL];
+    int contador, posicion, temporal;
+
+    printf("Ingrese los 10 numeros:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Valor %d: ", contador + 1);
+        scanf("%d", &datos[contador]);
+    }
+
+    /* Ordenar los numeros de mayor a menor */
+
+    for (contador = 0; contador < TOTAL - 1; contador++) {
+        for (posicion = 0; posicion < TOTAL - 1 - contador; posicion++) {
+
+            if (datos[posicion] < datos[posicion + 1]) {
+                temporal = datos[posicion];
+                datos[posicion] = datos[posicion + 1];
+                datos[posicion + 1] = temporal;
+            }
+        }
+    }
+
+    printf("\nNumeros ordenados de mayor a menor:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("%d ", datos[contador]);
+    }
+
+    printf("\n");
+
+    calcularResultados(datos, TOTAL);
+
+    return 0;
+}
