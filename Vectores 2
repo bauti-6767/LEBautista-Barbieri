@@ -1,0 +1,30 @@
+
+#include <stdio.h>
+
+#define TOTAL 5
+
+int main() {
+    int numeros[TOTAL];
+    int contador;
+    int resultado = 0;
+    float media;
+
+    printf("Ingrese los valores del vector:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Valor de la posicion %d: ", contador);
+        scanf("%d", &numeros[contador]);
+    }
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        resultado = resultado + numeros[contador];
+    }
+
+    printf("\nEl resultado de la suma es: %d\n", resultado);
+
+    media = (float)resultado / TOTAL;
+
+    printf("El promedio obtenido es: %.2f\n", media);
+
+    return 0;
+}
