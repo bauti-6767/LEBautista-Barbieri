@@ -1,0 +1,31 @@
+
+#include <stdio.h>
+
+#define TOTAL 5
+
+int main() {
+    int numeros[TOTAL] = {10, 20, 30, 40, 50};
+    int contador;
+
+    printf("Valores iniciales:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Lugar %d: %d\n", contador, numeros[contador]);
+    }
+
+    printf("\nModifique los valores del vector:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Ingrese el valor de la posicion %d: ", contador);
+        scanf("%d", &numeros[contador]);
+    }
+
+    printf("\nValores actualizados:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Lugar %d: %d\n", contador, numeros[contador]);
+    }
+
+    return 0;
+}
+
