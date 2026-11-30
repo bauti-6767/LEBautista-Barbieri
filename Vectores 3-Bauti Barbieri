@@ -1,0 +1,36 @@
+
+#include <stdio.h>
+
+#define TOTAL 5
+
+int main() {
+    int numeros[TOTAL];
+    int contador, lugar;
+    char respuesta;
+
+    printf("Complete los valores del vector:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Ingrese el numero de la posicion %d: ", contador);
+        scanf("%d", &numeros[contador]);
+    }
+
+    do {
+        printf("\nQue elemento desea ver (0 a %d)? ", TOTAL - 1);
+        scanf("%d", &lugar);
+
+        if (lugar >= 0 && lugar < TOTAL) {
+            printf("El valor seleccionado es: %d\n", numeros[lugar]);
+        } else {
+            printf("El numero de posicion no existe.\n");
+        }
+
+        printf("Quiere buscar otro elemento? (s/n): ");
+        scanf(" %c", &respuesta);
+
+    } while (respuesta == 's' || respuesta == 'S');
+
+    printf("\nEl programa ha terminado.\n");
+
+    return 0;
+}
