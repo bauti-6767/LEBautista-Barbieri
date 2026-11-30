@@ -1,0 +1,49 @@
+
+#include <stdio.h>
+
+#define TOTAL 5
+
+void revisarValores(int primero[], int segundo[], int cantidad) {
+    int contador;
+
+    for (contador = 0; contador < cantidad; contador++) {
+
+        if (primero[contador] > segundo[contador]) {
+            printf("Posicion %d: %d es mayor (Vector 1)\n",
+                   contador, primero[contador]);
+
+        } else if (segundo[contador] > primero[contador]) {
+            printf("Posicion %d: %d es mayor (Vector 2)\n",
+                   contador, segundo[contador]);
+
+        } else {
+            printf("Posicion %d: los dos valores son iguales (%d)\n",
+                   contador, primero[contador]);
+        }
+    }
+}
+
+int main() {
+    int numeros1[TOTAL], numeros2[TOTAL];
+    int contador;
+
+    printf("Ingrese los valores del primer vector:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Numero [%d]: ", contador);
+        scanf("%d", &numeros1[contador]);
+    }
+
+    printf("\nIngrese los valores del segundo vector:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Numero [%d]: ", contador);
+        scanf("%d", &numeros2[contador]);
+    }
+
+    printf("\nResultados de la comparacion:\n");
+
+    revisarValores(numeros1, numeros2, TOTAL);
+
+    return 0;
+}
