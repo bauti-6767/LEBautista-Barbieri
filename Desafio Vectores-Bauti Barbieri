@@ -1,0 +1,81 @@
+
+#include <stdio.h>
+
+#define TOTAL 5
+
+void mostrarNumeros(int datos[], int cantidad) {
+    int contador;
+
+    printf("\nValores guardados en el vector:\n");
+
+    for (contador = 0; contador < cantidad; contador++) {
+        printf("Lugar %d: %d\n", contador, datos[contador]);
+    }
+}
+
+int main() {
+    int numeros[TOTAL];
+    int contador, posicion, seleccion;
+
+    printf("Ingrese los %d numeros del vector:\n", TOTAL);
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("Numero %d: ", contador);
+        scanf("%d", &numeros[contador]);
+    }
+
+    do {
+        printf("\n===== OPCIONES =====\n");
+        printf("1. Consultar un numero\n");
+        printf("2. Cambiar un numero\n");
+        printf("3. Mostrar el vector completo\n");
+        printf("4. Terminar\n");
+
+        printf("Seleccione una opcion: ");
+        scanf("%d", &seleccion);
+
+        switch (seleccion) {
+
+            case 1:
+                printf("Ingrese la posicion que desea consultar (0 a %d): ", TOTAL - 1);
+                scanf("%d", &posicion);
+
+                if (posicion >= 0 && posicion < TOTAL) {
+                    printf("El numero seleccionado es: %d\n", numeros[posicion]);
+                } else {
+                    printf("La posicion ingresada no existe.\n");
+                }
+                break;
+
+            case 2:
+                printf("Ingrese la posicion que desea cambiar (0 a %d): ", TOTAL - 1);
+                scanf("%d", &posicion);
+
+                if (posicion >= 0 && posicion < TOTAL) {
+                    printf("Valor anterior: %d\n", numeros[posicion]);
+
+                    printf("Ingrese el nuevo numero: ");
+                    scanf("%d", &numeros[posicion]);
+
+                    printf("Se actualizo el valor correctamente.\n");
+                } else {
+                    printf("La posicion ingresada no existe.\n");
+                }
+                break;
+
+            case 3:
+                mostrarNumeros(numeros, TOTAL);
+                break;
+
+            case 4:
+                printf("Programa terminado.\n");
+                break;
+
+            default:
+                printf("Opcion incorrecta, vuelva a intentar.\n");
+        }
+
+    } while (seleccion != 4);
+
+    return 0;
+}
