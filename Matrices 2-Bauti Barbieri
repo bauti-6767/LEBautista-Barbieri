@@ -1,0 +1,56 @@
+2- Al código anterior, utilizar un ciclo for para que se modifiquen esos datos en 3 estructuras de datos diferentes. 
+
+#include <stdio.h>
+
+#define TOTAL 3
+
+struct Estudiante {
+    char nombre[50];
+    int edad;
+    int grado;
+};
+
+void mostrarInformacion(struct Estudiante e) {
+    printf("Nombre: %s\n", e.nombre);
+    printf("Edad: %d\n", e.edad);
+    printf("Grado: %d\n", e.grado);
+}
+
+int main() {
+    struct Estudiante grupo[TOTAL] = {
+        {"Juan Perez", 15, 3},
+        {"Ana Gomez", 14, 2},
+        {"Luis Diaz", 16, 4}
+    };
+
+    int contador;
+
+    printf("Informacion de los estudiantes:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("\n--- Estudiante %d ---\n", contador + 1);
+        mostrarInformacion(grupo[contador]);
+    }
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("\nIngrese los nuevos datos del estudiante %d:\n", contador + 1);
+
+        printf("Nombre: ");
+        scanf(" %49[^\n]", grupo[contador].nombre);
+
+        printf("Edad: ");
+        scanf("%d", &grupo[contador].edad);
+
+        printf("Grado: ");
+        scanf("%d", &grupo[contador].grado);
+    }
+
+    printf("\nInformacion actualizada:\n");
+
+    for (contador = 0; contador < TOTAL; contador++) {
+        printf("\n--- Estudiante %d ---\n", contador + 1);
+        mostrarInformacion(grupo[contador]);
+    }
+
+    return 0;
+}
