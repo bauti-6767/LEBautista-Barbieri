@@ -1,0 +1,81 @@
+Revisite un código de clases previas donde le solicite al usuario escribir 1 o 0 para continuar y reemplácelo por "continuar" o "finalizar", en caso de que el usuario escriba algo diferente envíe un mensaje de ERROR.
+
+Ingrese a Github y cargue todos sus códigos al repositorio porque usted oficialmente finalizó los códigos de 5to año TEL Lenguajes Electrónicos!!
+
+#include <stdio.h>
+
+typedef struct {
+    int edad;
+    char iniciales[4];
+    char sangre[4];
+    float estatura;
+} Registro;
+
+int main() {
+    Registro datos;
+    int opcion;
+
+    printf("Complete los datos personales:\n");
+
+    printf("Edad: ");
+    scanf("%d", &datos.edad);
+
+    printf("Iniciales: ");
+    scanf(" %3s", datos.iniciales);
+
+    printf("Tipo de sangre: ");
+    scanf(" %3s", datos.sangre);
+
+    printf("Altura en metros: ");
+    scanf("%f", &datos.estatura);
+
+    do {
+        printf("\n===== CONSULTAS =====\n");
+        printf("1 - Consultar edad\n");
+        printf("2 - Consultar iniciales\n");
+        printf("3 - Consultar tipo de sangre\n");
+        printf("4 - Consultar altura\n");
+        printf("5 - Mostrar todos los datos\n");
+        printf("6 - Cerrar programa\n");
+
+        printf("Ingrese una opcion: ");
+        scanf("%d", &opcion);
+
+        switch (opcion) {
+
+            case 1:
+                printf("Edad: %d anios\n", datos.edad);
+                break;
+
+            case 2:
+                printf("Iniciales: %s\n", datos.iniciales);
+                break;
+
+            case 3:
+                printf("Tipo de sangre: %s\n", datos.sangre);
+                break;
+
+            case 4:
+                printf("Altura: %.2f m\n", datos.estatura);
+                break;
+
+            case 5:
+                printf("\nInformacion completa:\n");
+                printf("Edad: %d anios\n", datos.edad);
+                printf("Iniciales: %s\n", datos.iniciales);
+                printf("Tipo de sangre: %s\n", datos.sangre);
+                printf("Altura: %.2f m\n", datos.estatura);
+                break;
+
+            case 6:
+                printf("Saliendo del sistema...\n");
+                break;
+
+            default:
+                printf("Numero incorrecto, intente nuevamente.\n");
+        }
+
+    } while (opcion != 6);
+
+    return 0;
+}
