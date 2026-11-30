@@ -1,0 +1,39 @@
+1- Definir una estructura de datos que contenga el nombre de un alumno, edad y año al que pertenece. Luego, que el código imprima esos datos. 
+- Hacer que el usuario pueda modificar esos datos y luego que imprima esos datos modificados por el usuario. 
+
+#include <stdio.h>
+
+struct Estudiante {
+    char nombre[50];
+    int edad;
+    int grado;
+};
+
+void mostrarInformacion(struct Estudiante e) {
+    printf("Nombre: %s\n", e.nombre);
+    printf("Edad: %d\n", e.edad);
+    printf("Grado: %d\n", e.grado);
+}
+
+int main() {
+    struct Estudiante datos = {"Juan Perez", 15, 3};
+
+    printf("Informacion inicial:\n");
+    mostrarInformacion(datos);
+
+    printf("\nIngrese la informacion actualizada:\n");
+
+    printf("Nombre: ");
+    scanf(" %49[^\n]", datos.nombre);
+
+    printf("Edad: ");
+    scanf("%d", &datos.edad);
+
+    printf("Grado: ");
+    scanf("%d", &datos.grado);
+
+    printf("\nInformacion nueva:\n");
+    mostrarInformacion(datos);
+
+    return 0;
+}
