@@ -1,0 +1,79 @@
+Genere una estructura de tipo “Paciente” utilizando typedef que contenga:
+
+#include <stdio.h>
+
+typedef struct {
+    int edad;
+    char iniciales[4];
+    char sangre[4];
+    float estatura;
+} DatosPaciente;
+
+int main() {
+    DatosPaciente paciente;
+    int seleccion;
+
+    printf("Complete la informacion del paciente:\n");
+
+    printf("Edad: ");
+    scanf("%d", &paciente.edad);
+
+    printf("Iniciales: ");
+    scanf(" %3s", paciente.iniciales);
+
+    printf("Grupo sanguineo: ");
+    scanf(" %3s", paciente.sangre);
+
+    printf("Altura en metros: ");
+    scanf("%f", &paciente.estatura);
+
+    do {
+        printf("\n===== OPCIONES =====\n");
+        printf("1. Mostrar edad\n");
+        printf("2. Mostrar iniciales\n");
+        printf("3. Mostrar grupo sanguineo\n");
+        printf("4. Mostrar altura\n");
+        printf("5. Mostrar informacion completa\n");
+        printf("6. Terminar\n");
+
+        printf("Seleccione una opcion: ");
+        scanf("%d", &seleccion);
+
+        switch (seleccion) {
+
+            case 1:
+                printf("Edad: %d anios\n", paciente.edad);
+                break;
+
+            case 2:
+                printf("Iniciales: %s\n", paciente.iniciales);
+                break;
+
+            case 3:
+                printf("Grupo sanguineo: %s\n", paciente.sangre);
+                break;
+
+            case 4:
+                printf("Altura: %.2f metros\n", paciente.estatura);
+                break;
+
+            case 5:
+                printf("\nDatos del paciente:\n");
+                printf("Edad: %d anios\n", paciente.edad);
+                printf("Iniciales: %s\n", paciente.iniciales);
+                printf("Grupo sanguineo: %s\n", paciente.sangre);
+                printf("Altura: %.2f metros\n", paciente.estatura);
+                break;
+
+            case 6:
+                printf("Fin del programa.\n");
+                break;
+
+            default:
+                printf("La opcion ingresada no es valida.\n");
+        }
+
+    } while (seleccion != 6);
+
+    return 0;
+}
